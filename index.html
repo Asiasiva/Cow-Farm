@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>மாட்டுப் பண்ணை - Pro v2.1 PWA</title>
+<meta name="theme-color" content="#0F5132">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="மாட்டுப் பண்ணை">
+
+<!-- Embedded SVG App Icon (Favicon & Apple Touch Icon) -->
+<link id="appIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F5132'/%3E%3Cstop offset='100%25' stop-color='%2316A34A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='190' fill='rgba(255,255,255,0.1)'/%3E%3C!-- Horns --%3E%3Cpath d='M165 160 C130 120 140 85 165 105 C175 115 180 135 190 150 Z' fill='%23FDE68A'/%3E%3Cpath d='M347 160 C382 120 372 85 347 105 C337 115 332 135 322 150 Z' fill='%23FDE68A'/%3E%3C!-- Ears --%3E%3Cellipse cx='145' cy='195' rx='36' ry='18' transform='rotate(-20 145 195)' fill='%23FFFFFF'/%3E%3Cellipse cx='367' cy='195' rx='36' ry='18' transform='rotate(20 367 195)' fill='%23FFFFFF'/%3E%3C!-- Head --%3E%3Crect x='166' y='145' width='180' height='210' rx='80' fill='%23FFFFFF'/%3E%3C!-- Patch --%3E%3Cpath d='M256 145 C305 145 346 175 346 225 C315 230 280 215 265 185 C255 168 256 145 256 145 Z' fill='%230F5132' opacity='0.85'/%3E%3C!-- Eyes --%3E%3Ccircle cx='212' cy='225' r='13' fill='%230F172A'/%3E%3Ccircle cx='300' cy='225' r='13' fill='%230F172A'/%3E%3Ccircle cx='216' cy='221' r='4' fill='%23FFFFFF'/%3E%3Ccircle cx='304' cy='221' r='4' fill='%23FFFFFF'/%3E%3C!-- Muzzle --%3E%3Crect x='184' y='265' width='144' height='82' rx='41' fill='%23FECDD3'/%3E%3Ccircle cx='226' cy='304' r='9' fill='%23881337'/%3E%3Ccircle cx='286' cy='304' r='9' fill='%23881337'/%3E%3C!-- Bell --%3E%3Ccircle cx='256' cy='385' r='22' fill='%23F59E0B'/%3E%3Ccircle cx='256' cy='404' r='7' fill='%23B45309'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle'%3E🐄%3C/text%3E%3C/svg%3E">
+
+<style>
+:root {
+  --primary: #15803D;
+  --primary-dark: #0F5132;
+  --primary-light: #DCFCE7;
+  --accent: #0284C7;
+  --bg: #F1F5F9;
+  --card: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --danger: #DC2626;
+  --warning: #D97706;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Tamil", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 95px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 18px 18px 22px;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 8px 24px rgba(15, 81, 50, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+header .top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  opacity: 0.9;
+}
+header .brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+header .brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  padding: 3px;
+}
+header h1 {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+header .pills {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+header .pill {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+header .pill.ai-pill {
+  background: #fff;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+header .pill.install-pill {
+  background: #FDE047;
+  color: #0F172A;
+  border: none;
+  font-weight: 800;
+}
+
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.stat {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+.stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat b { font-size: 26px; display: block; margin-top: 4px; color: var(--text); }
+.stat.highlight {
+  background: linear-gradient(135deg, #16A34A, #15803D);
+  border: none;
+  color: #fff;
+}
+.stat.highlight span { color: #DCFCE7; }
+.stat.highlight b { color: #fff; }
+
+h2 { font-size: 18px; font-weight: 800; margin: 20px 0 10px; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+h3 { font-size: 15px; font-weight: 700; }
+
+.seg {
+  display: flex;
+  background: #E2E8F0;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.seg button {
+  flex: 1; border: 0; background: transparent;
+  padding: 9px; font-size: 13px; font-weight: 700;
+  border-radius: 9px; color: var(--muted); cursor: pointer;
+}
+.seg button.on { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.item {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.item p { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.avatar {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.badge.y { background: #FEF3C7; color: #92400E; }
+.badge.g { background: #F1F5F9; color: #475569; }
+.badge.r { background: #FEE2E2; color: #991B1B; }
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:active { opacity: 0.85; }
+.btn-primary { background: var(--primary); color: #fff; width: 100%; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-gray { background: #E2E8F0; color: var(--text); }
+.btn-white { background: #fff; border: 1px solid var(--border); color: var(--text); }
+.row { display: flex; gap: 8px; margin-top: 10px; }
+.row .btn { flex: 1; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  margin-top: 6px;
+  color: var(--text);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
+label { font-size: 13px; color: var(--muted); font-weight: 700; display: block; margin-top: 12px; }
+
+.toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+.toolbar input { margin: 0; background: #fff; }
+.toolbar select { margin: 0; background: #fff; width: 135px; }
+
+.bar-row { display: flex; align-items: flex-end; gap: 8px; height: 95px; margin-top: 14px; }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.bar .fill { width: 100%; max-width: 32px; background: var(--primary); border-radius: 8px 8px 4px 4px; min-height: 6px; }
+.bar span { font-size: 11px; color: var(--muted); }
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+  z-index: 30;
+}
+.tabbar button {
+  flex: 1; background: none; border: 0;
+  font-size: 10px; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-weight: 700; cursor: pointer;
+}
+.tabbar button.on { color: var(--primary); }
+.tabbar button i { font-size: 20px; font-style: normal; }
+
+.fab {
+  position: fixed; right: 18px; bottom: 86px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--primary); color: #fff; border: 0;
+  font-size: 28px; box-shadow: 0 8px 20px rgba(21, 128, 61, 0.35);
+  z-index: 35; cursor: pointer;
+}
+
+.chat-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-height: 260px;
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.msg {
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.msg.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.msg.ai {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+.msg-meta { font-size: 10px; opacity: 0.75; margin-top: 6px; display: block; }
+.chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; }
+.chip {
+  background: #fff; border: 1px solid var(--border);
+  padding: 7px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  cursor: pointer; color: var(--primary-dark);
+}
+
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: none; align-items: flex-end; z-index: 50;
+}
+.modal.open { display: flex; }
+.sheet {
+  background: var(--bg); width: 100%; max-height: 92vh;
+  overflow-y: auto; border-radius: 24px 24px 0 0;
+  padding: 20px 18px 28px;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 95px;
+  transform: translateX(-50%);
+  background: #0F172A; color: #fff;
+  padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  display: none; z-index: 60; white-space: nowrap;
+}
+.toast.show { display: block; }
+.empty {
+  background: #fff; border-radius: var(--radius);
+  padding: 24px; text-align: center;
+  color: var(--muted); font-size: 13px; line-height: 1.6;
+  border: 1px dashed var(--border);
+}
+.task { background: #fff; border-left: 4px solid var(--warning); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; }
+.task.red { border-color: var(--danger); }
+.task.green { border-color: var(--primary); }
+.small-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+.section { display: none; }
+.section.active { display: block; }
+
+@media(min-width: 700px) {
+  .modal { align-items: center; justify-content: center; }
+  .sheet { max-width: 520px; border-radius: 24px; }
+  body { padding-bottom: 24px; }
+  .tabbar { position: sticky; max-width: 720px; margin: 12px auto 0; border-radius: 18px; border: 1px solid var(--border); }
+  .fab { bottom: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-meta">
+    <span id="todayText"></span>
+    <span id="offlinePill">🟢 Online</span>
+  </div>
+  <div class="brand-row">
+    <svg class="brand-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <path d="M165 160 C130 120 140 85 165 105 C175 115 180 135 190 150 Z" fill="#FDE68A"/>
+      <path d="M347 160 C382 120 372 85 347 105 C337 115 332 135 322 150 Z" fill="#FDE68A"/>
+      <ellipse cx="145" cy="195" rx="36" ry="18" transform="rotate(-20 145 195)" fill="#FFFFFF"/>
+      <ellipse cx="367" cy="195" rx="36" ry="18" transform="rotate(20 367 195)" fill="#FFFFFF"/>
+      <rect x="166" y="145" width="180" height="210" rx="80" fill="#FFFFFF"/>
+      <path d="M256 145 C305 145 346 175 346 225 C315 230 280 215 265 185 C255 168 256 145 256 145 Z" fill="#0F5132" opacity="0.85"/>
+      <circle cx="212" cy="225" r="13" fill="#0F172A"/>
+      <circle cx="300" cy="225" r="13" fill="#0F172A"/>
+      <rect x="184" y="265" width="144" height="82" rx="41" fill="#FECDD3"/>
+      <circle cx="226" cy="304" r="9" fill="#881337"/>
+      <circle cx="286" cy="304" r="9" fill="#881337"/>
+      <circle cx="256" cy="385" r="22" fill="#F59E0B"/>
+    </svg>
+    <h1>மாட்டுப் பண்ணை</h1>
+  </div>
+  <div class="pills">
+    <span class="pill" id="pwaBadge">PWA Ready</span>
+    <button id="helpBtn" class="pill ai-pill">🤖 Gemini AI</button>
+    <button id="installBtn" class="pill install-pill" style="display:none">📲 App Install செய்</button>
+  </div>
+</header>
+
+<main>
+  <!-- DASHBOARD -->
+  <div id="view-dashboard" class="section active">
+    <div class="grid2">
+      <div class="stat highlight"><span>மொத்த மாடுகள்</span><b id="statTotal">0</b></div>
+      <div class="stat"><span>இன்றைய பால்</span><b id="statTodayMilk">0 L</b></div>
+      <div class="stat"><span>பால் கறக்கும்</span><b id="statMilking">0</b></div>
+      <div class="stat"><span>சினை மாடுகள்</span><b id="statPreg">0</b></div>
+    </div>
+
+    <div class="card">
+      <h3>📊 கடைசி 7 நாள் பால் விவரம்</h3>
+      <div class="bar-row" id="chart"></div>
+      <div class="small-note" id="chartNote"></div>
+    </div>
+
+    <h2>📋 இன்றைய வேலைகள் <span style="font-size:13px;color:var(--primary)" id="taskCount"></span></h2>
+    <div id="taskList" class="list"></div>
+
+    <h2>🐄 பண்ணை மாடுகள்</h2>
+    <div id="dashboardList" class="list"></div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>💾 தரவு பாதுகாப்பு (Backup) & PWA</h3>
+      <p class="small-note">எல்லா தகவல்களையும் ஒரே கோப்பாக (JSON) சேமிக்கலாம். GitHub Pages-ல் திறந்தால் போனில் App-ஆக Install ஆகும்.</p>
+      <div class="row">
+        <button class="btn btn-white" id="exportBtn">⬇️ Export Backup</button>
+        <button class="btn btn-white" id="importBtn">⬆️ Import</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
+  </div>
+
+  <!-- COWS -->
+  <div id="view-cows" class="section">
+    <h2>மாடுகள் பட்டியல்</h2>
+    <div class="toolbar">
+      <input id="cowSearch" placeholder="🔍 பெயர் / எண் தேடு...">
+      <select id="cowFilter">
+        <option value="">அனைத்தும்</option>
+        <option value="பால் கறக்கும்">பால் கறக்கும்</option>
+        <option value="வற்றிய">வற்றிய</option>
+        <option value="சினை">சினை</option>
+        <option value="கன்று">கன்று</option>
+      </select>
+    </div>
+    <div id="cowList" class="list"></div>
+  </div>
+
+  <!-- MILK -->
+  <div id="view-milk" class="section">
+    <div class="seg">
+      <button class="on" data-milk-tab="list" onclick="setMilkTab('list')">🥛 பால் பதிவு</button>
+      <button data-milk-tab="sales" onclick="setMilkTab('sales')">💰 பால் விற்பனை</button>
+    </div>
+    <div id="milkTabList">
+      <div class="card" style="margin-bottom:12px">
+        <span style="font-size:13px;color:var(--muted);font-weight:700">இந்த மாத மொத்த பால்</span>
+        <b style="font-size:28px;display:block;color:var(--primary-dark)" id="monthMilk">0 L</b>
+      </div>
+      <button class="btn btn-primary" onclick="openBulkMilkForm()" style="margin-bottom:12px">📅 அனைத்து மாடுகளுக்கும் மொத்த பால் பதிவு</button>
+      <div id="milkList" class="list"></div>
+    </div>
+    <div id="milkTabSales" style="display:none">
+      <div class="card" style="margin-bottom:12px">
+        <span style="font-size:13px;color:var(--muted);font-weight:700">வர வேண்டிய பாக்கி தொகை</span>
+        <b style="font-size:28px;display:block;color:var(--danger)" id="pendingAmt">₹0</b>
+        <span style="font-size:12px;color:var(--muted)" id="salesTotal"></span>
+      </div>
+      <div id="salesList" class="list"></div>
+    </div>
+  </div>
+
+  <!-- HEALTH -->
+  <div id="view-health" class="section">
+    <h2>💉 சுகாதாரம் & தடுப்பூசி</h2>
+    <div id="healthList" class="list"></div>
+  </div>
+
+  <!-- BREEDING -->
+  <div id="view-breeding" class="section">
+    <h2>❤️ சினை & கன்று ஈனும் விவரம்</h2>
+    <div id="breedingList" class="list"></div>
+  </div>
+
+  <!-- FINANCE -->
+  <div id="view-finance" class="section">
+    <h2>💰 வரவு / செலவு கணக்கு</h2>
+    <div class="grid2">
+      <div class="stat highlight"><span>மாத வரவு</span><b id="monthIncome">₹0</b></div>
+      <div class="stat"><span>மாத செலவு</span><b id="monthExpense" style="color:var(--danger)">₹0</b></div>
+    </div>
+    <div id="financeList" class="list"></div>
+  </div>
+
+  <!-- AI ASSISTANT -->
+  <div id="view-ai" class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px">
+      <h2 style="margin:0">🤖 கால்நடை AI ஆலோசகர்</h2>
+      <button class="btn btn-white" id="clearChatBtn" style="padding:6px 10px;font-size:12px">🗑️ Clear</button>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px">
+      <span id="aiStatus" style="font-size:13px;font-weight:700">⚪ API Key இல்லை</span>
+      <button class="btn btn-white" id="apiToggleBtn" style="padding:6px 12px;font-size:12px">⚙️ API Key அமைப்பு</button>
+    </div>
+
+    <div id="apiPanel" style="display:none;margin-bottom:12px" class="card">
+      <h3>🔑 Google Gemini API Key</h3>
+      <p class="small-note">உங்கள் Key உங்கள் போனில் (LocalStorage) மட்டுமே சேமிக்கப்படும். Google AI Studio-ல் இலவசமாக பெறலாம்.</p>
+      <input type="password" id="geminiKeyInput" placeholder="AIza... Key-ஐ இங்கே ஒட்டவும்" autocomplete="off">
+      <div class="row">
+        <button class="btn btn-primary" id="saveKeyBtn">Save Key</button>
+        <button class="btn btn-gray" id="clearKeyBtn">நீக்கு</button>
+      </div>
+      <div class="small-note" id="keyMasked"></div>
+    </div>
+
+    <div id="aiChat" class="chat-box"></div>
+
+    <div class="chip-row">
+      <button class="chip" onclick="quickAsk('என் பண்ணையின் இன்றைய நிலையை ஆய்வு செய்து ஆலோசனை சொல்')">📊 பண்ணை ஆய்வு</button>
+      <button class="chip" onclick="quickAsk('பால் அதிகம் கறக்க என்ன தீவனம் கொடுக்க வேண்டும்?')">🥛 பால் கூட தீவனம்</button>
+      <button class="chip" onclick="quickAsk('கோமாரி நோய் அறிகுறி மற்றும் தடுப்பு முறை என்ன?')">💉 கோமாரி நோய்</button>
+      <button class="chip" onclick="quickAsk('சினை மாட்டுக்கு கடைசி 2 மாத பராமரிப்பு என்ன?')">🐄 சினை மாடு</button>
+      <button class="chip" onclick="quickAsk('கன்றுக்குட்டிக்கு வெள்ளைக்கழிச்சல் (பேதி) வந்தால் என்ன செய்வது?')">🐮 கன்று பேதி</button>
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <input id="aiInput" placeholder="தமிழில் கேள்வி கேளுங்கள்..." style="flex:1;margin-top:0;background:#fff">
+      <button class="btn btn-primary" id="aiSendBtn" style="width:85px">அனுப்பு</button>
+    </div>
+    <p class="small-note" style="text-align:center;margin-top:10px">⚠️ AI தகவல்கள் வழிகாட்டுதலுக்கு மட்டுமே. மருந்து அளவை கால்நடை மருத்துவர் ஆலோசனைப்படி வழங்கவும்.</p>
+  </div>
+</main>
+
+<button class="fab" id="fabBtn">+</button>
+
+<div class="tabbar">
+  <button data-view="dashboard" class="on"><i>🏠</i>முகப்பு</button>
+  <button data-view="cows"><i>🐄</i>மாடுகள்</button>
+  <button data-view="milk"><i>🥛</i>பால்</button>
+  <button data-view="health"><i>💉</i>சுகாதாரம்</button>
+  <button data-view="breeding"><i>❤️</i>சினை</button>
+  <button data-view="finance"><i>💰</i>கணக்கு</button>
+  <button data-view="ai"><i>🤖</i>AI</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3 id="modalTitle" style="font-size:18px;font-weight:800"></h3>
+    <div id="modalBody"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-gray" id="closeBtn">மூடு</button>
+      <button class="btn btn-primary" id="saveBtn">சேமி</button>
+    </div>
+    <p id="saveStatus" style="font-size:13px;color:var(--danger);margin-top:8px;text-align:center"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== SINGLE-FILE PWA ENGINE (MANIFEST + SERVICE WORKER + SVG ICON) =====
+(function initSingleFilePWA() {
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F5132"/><stop offset="100%" stop-color="#16A34A"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M165 160 C130 120 140 85 165 105 C175 115 180 135 190 150 Z" fill="#FDE68A"/><path d="M347 160 C382 120 372 85 347 105 C337 115 332 135 322 150 Z" fill="#FDE68A"/><ellipse cx="145" cy="195" rx="36" ry="18" transform="rotate(-20 145 195)" fill="#FFFFFF"/><ellipse cx="367" cy="195" rx="36" ry="18" transform="rotate(20 367 195)" fill="#FFFFFF"/><rect x="166" y="145" width="180" height="210" rx="80" fill="#FFFFFF"/><path d="M256 145 C305 145 346 175 346 225 C315 230 280 215 265 185 C255 168 256 145 256 145 Z" fill="#0F5132" opacity="0.85"/><circle cx="212" cy="225" r="13" fill="#0F172A"/><circle cx="300" cy="225" r="13" fill="#0F172A"/><rect x="184" y="265" width="144" height="82" rx="41" fill="#FECDD3"/><circle cx="226" cy="304" r="9" fill="#881337"/><circle cx="286" cy="304" r="9" fill="#881337"/><circle cx="256" cy="385" r="22" fill="#F59E0B"/></svg>`;
+  const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+  try {
+    const manifestObj = {
+      name: 'மாட்டுப் பண்ணை - Pro',
+      short_name: 'மாட்டுப் பண்ணை',
+      description: 'கால்நடை பண்ணை, பால் பதிவு & AI ஆலோசகர்',
+      start_url: location.href.split('#')[0],
+      scope: './',
+      display: 'standalone',
+      orientation: 'portrait',
+      background_color: '#F1F5F9',
+      theme_color: '#0F5132',
+      icons: [
+        { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+    const mLink = document.createElement('link');
+    mLink.rel = 'manifest';
+    mLink.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(mLink);
+  } catch (e) {}
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    const swCode = `
+      const CACHE = 'maadu-pannai-single-v2';
+      self.addEventListener('install', e => {
+        self.skipWaiting();
+        e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', '${location.href.split('#')[0]}'])));
+      });
+      self.addEventListener('activate', e => {
+        e.waitUntil(clients.claim());
+      });
+      self.addEventListener('fetch', e => {
+        if (e.request.method !== 'GET') return;
+        e.respondWith(
+          fetch(e.request).then(res => {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(e.request, copy));
+            return res;
+          }).catch(() => caches.match(e.request))
+        );
+      });
+    `;
+    try {
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob))
+        .then(() => { document.getElementById('pwaBadge').textContent = '✅ Offline PWA'; })
+        .catch(() => {});
+    } catch (e) {}
+  } else {
+    document.getElementById('pwaBadge').textContent = '💾 Local File';
+  }
+})();
+
+// ===== OFFLINE FALLBACK KNOWLEDGE BASE =====
+const FALLBACK_DATA = [
+  {
+    title: 'கோமாரி நோய் (FMD - Foot and Mouth Disease)',
+    keys: 'கோமாரி வாய் கால் புண் காய்ச்சல் எச்சில் fmd',
+    sym: 'அதிக காய்ச்சல், வாயில் அதிக எச்சில் வடிதல், நாக்கு மற்றும் ஈறுகளில் கொப்புளங்கள், கால் குளம்புகளுக்கு இடையில் புண், தீவனம் உண்ணாமை மற்றும் பால் திடீரென குறைதல்.',
+    med: 'பொட்டாசியம் பெர்மாங்கனேட் (KMnO4) கலந்த நீரால் வாய் மற்றும் கால்களைக் கழுவ வேண்டும். புண்களில் போரிக் ஆசிட் + கிளிசரின் தடவலாம். வலி நிவாரணி மற்றும் ஆன்டிபயாடிக் மருந்துகளை கால்நடை மருத்துவர் மூலம் போட வேண்டும்.',
+    feed: 'கடினமான வைக்கோல் தவிர்த்து, மென்மையான அரிசி கஞ்சி, கேழ்வரகு கூழ், தவிடு கரைசல் மற்றும் இளம் பசுந்தீவனம் கொடுக்கவும்.',
+    care: 'பாதிக்கப்பட்ட மாட்டை உடனடியாக மற்ற மாடுகளிடமிருந்து தனிமைப்படுத்தவும். கொட்டகையை சுண்ணாம்பு அல்லது பிளீச்சிங் பவுடர் கொண்டு சுத்தம் செய்யவும்.',
+    prev: '6 மாதங்களுக்கு ஒருமுறை தவறாமல் கோமாரி தடுப்பூசி (FMD Vaccine) போட வேண்டும்.'
+  },
+  {
+    title: 'பால் உற்பத்தி அதிகரிக்க தீவன மேலாண்மை',
+    keys: 'பால் அதிகம் கூட தீவனம் புண்ணாக்கு தவிடு சத்து',
+    sym: 'பால் அளவு குறைவாக இருத்தல் அல்லது பால் அடர்த்தி (SNF / Fat) குறைதல்.',
+    med: 'தினமும் 30 முதல் 50 கிராம் தாது உப்புக் கலவை (Mineral Mixture) மற்றும் தேவையான அளவு கால்சியம் டானிக் (மருத்துவர் ஆலோசனைப்படி) கொடுக்கவும்.',
+    feed: '1 லிட்டர் பாலுக்கு 400 கிராம் அடர் தீவனம் வீதம் கொடுக்கவும். கடலைப் புண்ணாக்கு, பருத்திக்கொட்டை, அரிசி தவிடு, மக்காச்சோள மாவு கலவையுடன் தினமும் 15-20 கிலோ பசுந்தீவனம் (CO-4 / CO-5 புல்) மற்றும் 5 கிலோ உலர் தீவனம் கொடுக்கவும்.',
+    care: '24 மணி நேரமும் சுத்தமான குடிநீர் கிடைக்கச் செய்யவும். கறவைக்கு முன் மடியை வெதுவெதுப்பான நீரில் கழுவி, ஒரே நேரத்தில் அமைதியாக கறக்கவும்.',
+    prev: '3 மாதங்களுக்கு ஒருமுறை குடற்புழு நீக்க மருந்து (Deworming) தவறாமல் கொடுக்க வேண்டும்.'
+  },
+  {
+    title: 'சினை மாடு பராமரிப்பு (Pregnancy Care)',
+    keys: 'சினை கன்று ஈன வற்று காலம் பராமரிப்பு',
+    sym: 'சினைப் பிடித்து 7 முதல் 9 மாதங்கள் வரை உள்ள கறவை நின்ற (Dry) அல்லது சினை மாடுகள்.',
+    med: 'சினை காலத்தின் கடைசி 2 மாதங்களில் தாது உப்புக் கலவை மற்றும் வைட்டமின் A, D3, E சத்துக்கள் முக்கியம்.',
+    feed: 'கன்று ஈனுவதற்கு 2 மாதங்களுக்கு முன்பே பால் கறப்பதை நிறுத்த வேண்டும் (Dry period). சினை மாட்டுக்கு தினமும் 1.5 - 2 கிலோ சத்தான அடர் தீவனம், பசுந்தீவனம் மற்றும் 50 கிராம் தாது உப்பு கொடுக்கவும்.',
+    care: 'வழுக்கும் தரை இல்லாமல் பார்த்துக் கொள்ளவும். மற்ற மாடுகள் முட்டாதவாறு தனியாக கட்டி வைக்கவும். சுத்தமான காற்றோட்டமான இடத்தில் வைக்கவும்.',
+    prev: 'கன்று ஈனும் தேதிக்கு 15 நாட்களுக்கு முன்பே சுத்தமான தனி கொட்டகை தயார் செய்யவும்.'
+  },
+  {
+    title: 'கன்றுக்குட்டி வெள்ளைக்கழிச்சல் / பேதி (Calf Scours)',
+    keys: 'கன்று பேதி கழிச்சல் வயிறு மலம் சளி',
+    sym: 'வெள்ளை அல்லது மஞ்சள் நிறத்தில் துர்நாற்றத்துடன் நீராக கழிச்சல் போதல், சோர்வு, பால் குடிக்காமை, கண்கள் குழி விழுதல் (நீர்ச்சத்து குறைபாடு).',
+    med: 'உடனடியாக ORS (உப்பு-சர்க்கரை கரைசல்) அல்லது எலக்ட்ரோலைட் பவுடரை நீரில் கலந்து அடிக்கடி கொடுக்கவும். கால்நடை மருத்துவர் மூலம் ஆன்டிபயாடிக் மற்றும் குடல் புழு மருந்து கொடுக்கவும்.',
+    feed: 'பேதி நிற்கும் வரை அதிக அளவு பால் கொடுப்பதை குறைத்து, வெதுவெதுப்பான நீரில் எலக்ட்ரோலைட் கலந்து கொடுக்கவும்.',
+    care: 'கன்று இருக்கும் இடத்தை ஈரமின்றி உலர்வாகவும் சுத்தமாகவும் வைக்கவும்.',
+    prev: 'கன்று பிறந்த 30 நிமிடத்திற்குள் சீம்பால் (Colostrum) கட்டாயம் கொடுக்க வேண்டும். பிறந்த 10-வது நாளில் குடற்புழு நீக்க மருந்து கொடுக்கவும்.'
+  },
+  {
+    title: 'மடி வீக்கம் (Mastitis)',
+    keys: 'மடி வீக்கம் பால் ரத்தம் கட்டி காம்பு',
+    sym: 'மடி சூடாகவும் வீக்கமாகவும் இருத்தல், காம்பைத் தொட்டால் மாடு வலி தாங்காமல் உதைத்தல், பாலில் திரிதிரியாக அல்லது ரத்தம் கலந்து வருதல்.',
+    med: 'பாதிக்கப்பட்ட காம்பில் உள்ள பாலை முழுவதுமாக கறந்து வெளியேற்ற வேண்டும். மருத்துவர் பரிந்துரைக்கும் மடிக்குள் செலுத்தும் மருந்து (Intramammary tube) மற்றும் ஊசி போட வேண்டும்.',
+    feed: 'சாதாரண சமச்சீர் தீவனம் மற்றும் தாது உப்புக் கலவை (Trisodium citrate அடங்கியது) கொடுக்கவும்.',
+    care: 'வீங்கிய மடியில் ஐஸ் கட்டி அல்லது குளிர்ந்த நீரால் ஒத்தடம் கொடுக்கவும். பால் கறந்த பின் காம்புகளை பொவிடோன் அயோடின் கரைசலில் நனைக்கவும்.',
+    prev: 'பால் கறந்தவுடன் மாடு தரையில் படுக்காமல் இருக்க 30 நிமிடங்களுக்கு தீவனம் போடவும்.'
+  }
+];
+
+let db = null, currentView = 'dashboard', milkTab = 'list', deferredPrompt = null, editingId = null;
+let useLocalStorage = false, dbReadyPromise = null;
+
+document.getElementById('todayText').textContent = new Date().toLocaleDateString('ta-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function toast(m) {
+  let t = document.getElementById('toast');
+  t.textContent = m;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ===== STORAGE LAYER =====
+function lsKey(store) { return 'maadu_' + store; }
+function lsAll(store) { try { let v = localStorage.getItem(lsKey(store)); return v ? JSON.parse(v) : []; } catch (e) { return []; } }
+function lsSave(store, arr) { try { localStorage.setItem(lsKey(store), JSON.stringify(arr)); } catch (e) {} }
+
+function openDB() {
+  if (dbReadyPromise) return dbReadyPromise;
+  dbReadyPromise = new Promise((res) => {
+    try {
+      if (!window.indexedDB) { useLocalStorage = true; res(null); return; }
+      let r = indexedDB.open('MaaduPannaiDB', 2);
+      r.onupgradeneeded = (e) => {
+        let d = e.target.result;
+        ['cows', 'milk', 'health', 'breeding', 'finance', 'sales'].forEach(s => {
+          if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id', autoIncrement: true });
+        });
+      };
+      r.onsuccess = (e) => { db = e.target.result; db.onclose = () => { db = null; dbReadyPromise = null; }; useLocalStorage = false; res(db); };
+      r.onerror = () => { useLocalStorage = true; db = null; res(null); };
+      r.onblocked = () => { useLocalStorage = true; res(null); };
+      setTimeout(() => { if (!db && !useLocalStorage) { useLocalStorage = true; res(null); } }, 2000);
+    } catch (e) { useLocalStorage = true; res(null); }
+  });
+  return dbReadyPromise;
+}
+
+async function ensureDB() { if (useLocalStorage) return null; if (db) return db; await openDB(); return db; }
+
+async function all(store) {
+  await ensureDB();
+  if (useLocalStorage || !db) return lsAll(store);
+  return new Promise((res) => {
+    try {
+      let tx = db.transaction(store, 'readonly');
+      let q = tx.objectStore(store).getAll();
+      q.onsuccess = () => res(q.result || []);
+      q.onerror = () => { useLocalStorage = true; res(lsAll(store)); };
+    } catch (e) { useLocalStorage = true; res(lsAll(store)); }
+  });
+}
+
+async function add(store, o) {
+  await ensureDB();
+  if (useLocalStorage || !db) {
+    let arr = lsAll(store); let nid = Date.now() + Math.floor(Math.random() * 1000);
+    arr.push({ ...o, id: nid }); lsSave(store, arr); return nid;
+  }
+  return new Promise((res, rej) => {
+    try {
+      let tx = db.transaction(store, 'readwrite');
+      let q = tx.objectStore(store).add(o);
+      q.onsuccess = () => res(q.result);
+      q.onerror = () => rej(q.error);
+    } catch (e) {
+      let arr = lsAll(store); let nid = Date.now(); arr.push({ ...o, id: nid }); lsSave(store, arr); useLocalStorage = true; res(nid);
+    }
+  });
+}
+
+async function put(store, o) {
+  await ensureDB();
+  if (useLocalStorage || !db) {
+    let arr = lsAll(store); let idx = arr.findIndex(x => x.id == o.id);
+    if (idx >= 0) arr[idx] = o; else arr.push(o);
+    lsSave(store, arr); return o.id;
+  }
+  return new Promise((res, rej) => {
+    try {
+      let tx = db.transaction(store, 'readwrite');
+      let q = tx.objectStore(store).put(o);
+      q.onsuccess = () => res(q.result);
+      q.onerror = () => rej(q.error);
+    } catch (e) {
+      let arr = lsAll(store); let idx = arr.findIndex(x => x.id == o.id);
+      if (idx >= 0) arr[idx] = o; else arr.push(o);
+      lsSave(store, arr); useLocalStorage = true; res(o.id);
+    }
+  });
+}
+
+async function del(store, id) {
+  await ensureDB();
+  if (useLocalStorage || !db) { lsSave(store, lsAll(store).filter(x => x.id != id)); return true; }
+  return new Promise((res, rej) => {
+    try {
+      let tx = db.transaction(store, 'readwrite');
+      let q = tx.objectStore(store).delete(id);
+      q.onsuccess = () => res(true);
+      q.onerror = () => rej(q.error);
+    } catch (e) { lsSave(store, lsAll(store).filter(x => x.id != id)); useLocalStorage = true; res(true); }
+  });
+}
+
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function fmt(s) { if (!s) return '-'; try { return new Date(s + 'T00:00:00').toLocaleDateString('ta-IN', { day: 'numeric', month: 'short' }); } catch (e) { return s; } }
+function cowName(cows, id) { if (id === 'ALL') return 'அனைத்து மாடுகளும்'; let c = cows.find(x => x.id == id); return c ? c.name : '-'; }
+function avatar(c) {
+  if (c.breed === 'காங்கேயம்') return ['🐂', '#FEE2E2'];
+  if (c.breed === 'ஜெர்சி' || c.breed === 'HF') return ['🐄', '#E0F2FE'];
+  if (c.status === 'கன்று') return ['🐮', '#FEF3C7'];
+  return ['🐄', '#DCFCE7'];
+}
+
+async function seed() {
+  let cows = await all('cows');
+  if (cows.length === 0) {
+    await add('cows', { name: 'லட்சுமி', tag: 'M001', breed: 'காங்கேயம்', gender: 'பசு', status: 'பால் கறக்கும்', mother: '-', note: 'நல்ல கறவை' });
+    await add('cows', { name: 'காவேரி', tag: 'M002', breed: 'ஜெர்சி', gender: 'பசு', status: 'சினை', mother: '-', note: '' });
+    await add('cows', { name: 'மாரி', tag: 'M003', breed: 'நாட்டு மாடு', gender: 'கன்று', status: 'கன்று', mother: 'லட்சுமி', note: '' });
+  }
+}
+
+// ===== RENDER UI =====
+async function render() {
+  let cows = await all('cows'), milk = await all('milk'), health = await all('health'), breeding = await all('breeding'), finance = await all('finance'), sales = await all('sales');
+  let today = todayStr(), month = today.slice(0, 7);
+
+  document.getElementById('statTotal').textContent = cows.length;
+  document.getElementById('statMilking').textContent = cows.filter(c => c.status === 'பால் கறக்கும்').length;
+  let tm = milk.filter(m => m.date === today).reduce((s, m) => s + Number(m.morning || 0) + Number(m.evening || 0), 0);
+  document.getElementById('statTodayMilk').textContent = tm.toFixed(1).replace(/\.0$/, '') + ' L';
+  document.getElementById('statPreg').textContent = cows.filter(c => c.status === 'சினை').length;
+
+  let mm = milk.filter(m => m.date && m.date.startsWith(month)).reduce((s, m) => s + Number(m.morning || 0) + Number(m.evening || 0), 0);
+  document.getElementById('monthMilk').textContent = mm.toFixed(1).replace(/\.0$/, '') + ' L';
+
+  let inc = finance.filter(f => f.type === 'வரவு' && f.date && f.date.startsWith(month)).reduce((s, f) => s + Number(f.amount || 0), 0);
+  let exp = finance.filter(f => f.type === 'செலவு' && f.date && f.date.startsWith(month)).reduce((s, f) => s + Number(f.amount || 0), 0);
+  document.getElementById('monthIncome').textContent = '₹' + inc;
+  document.getElementById('monthExpense').textContent = '₹' + exp;
+
+  // 7-Day Chart
+  let chart = document.getElementById('chart'), days = [];
+  for (let i = 6; i >= 0; i--) { let d = new Date(); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
+  let vals = days.map(d => milk.filter(m => m.date === d).reduce((s, m) => s + Number(m.morning || 0) + Number(m.evening || 0), 0));
+  let max = Math.max(...vals, 1);
+  chart.innerHTML = days.map((d, i) => `
+    <div class="bar">
+      <div class="fill" style="height:${(vals[i] / max * 68 + 6)}px;background:${d === today ? '#0284C7' : '#15803D'}"></div>
+      <span>${new Date(d + 'T00:00:00').toLocaleDateString('ta-IN', { weekday: 'narrow' })}</span>
+      <span style="font-weight:700;color:var(--text)">${vals[i]}</span>
+    </div>`).join('');
+  let sum7 = vals.reduce((a, b) => a + b, 0);
+  document.getElementById('chartNote').textContent = `7 நாள் மொத்தம்: ${sum7.toFixed(1).replace(/\.0$/, '')} L • சராசரி: ${(sum7 / 7).toFixed(1)} L / நாள்`;
+
+  // Tasks
+  let tasks = [];
+  health.forEach(h => {
+    if (h.nextDate) {
+      let diff = (new Date(h.nextDate) - new Date(today)) / 86400000;
+      if (diff <= 7 && diff >= -2) tasks.push({ txt: `💉 ${cowName(cows, h.cowId)} - ${h.type} (${fmt(h.nextDate)})`, cls: diff <= 2 ? 'red' : '' });
+    }
+  });
+  breeding.forEach(b => {
+    if (b.expectedDate) {
+      let diff = (new Date(b.expectedDate) - new Date(today)) / 86400000;
+      if (diff <= 30 && diff >= 0) tasks.push({ txt: `🐮 ${cowName(cows, b.cowId)} கன்று ஈன ${Math.round(diff)} நாள் உள்ளது (${fmt(b.expectedDate)})`, cls: 'green' });
+    }
+  });
+  document.getElementById('taskCount').textContent = tasks.length ? `(${tasks.length})` : '';
+  document.getElementById('taskList').innerHTML = tasks.length
+    ? tasks.map(t => `<div class="task ${t.cls}">${t.txt}</div>`).join('')
+    : '<div class="empty">இன்று அவசர வேலைகள் எதுவும் இல்லை 🎉<br>தடுப்பூசி அல்லது சினை தேதி நெருங்கினால் இங்கே காண்பிக்கும்.</div>';
+
+  // Dashboard Cows
+  document.getElementById('dashboardList').innerHTML = cows.slice(0, 4).map(c => {
+    let av = avatar(c);
+    let m = milk.find(x => x.cowId == c.id && x.date === today);
+    let l = m ? Number(m.morning || 0) + Number(m.evening || 0) : 0;
+    return `<div class="item" onclick="showCowDetail(${c.id})">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar" style="background:${av[1]}">${av[0]}</div>
+        <div><h3>${c.name}</h3><p>${c.breed} • ${c.tag || '-'}</p></div>
+      </div>
+      <div style="text-align:right">
+        <span class="badge ${c.status === 'சினை' ? 'y' : c.status === 'கன்று' ? 'g' : ''}">${c.status}</span>
+        <p style="margin-top:5px;font-weight:800;color:var(--text)">${l} L</p>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">மாடுகள் சேர்க்கப்படவில்லை</div>';
+
+  // Cows List
+  let q = (document.getElementById('cowSearch').value || '').toLowerCase(), f = document.getElementById('cowFilter').value;
+  let filtered = cows.filter(c => (!q || (c.name + ' ' + c.tag).toLowerCase().includes(q)) && (!f || c.status === f));
+  document.getElementById('cowList').innerHTML = filtered.length ? filtered.map(c => {
+    let av = avatar(c);
+    return `<div class="item" onclick="showCowDetail(${c.id})">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar" style="background:${av[1]}">${av[0]}</div>
+        <div>
+          <h3>${c.name} <span style="font-weight:500;color:var(--muted);font-size:13px">${c.tag || ''}</span></h3>
+          <p>${c.breed} • ${c.gender} • ${c.note || 'குறிப்பு இல்லை'}</p>
+          <span class="badge ${c.status === 'சினை' ? 'y' : c.status === 'கன்று' ? 'g' : ''}" style="margin-top:6px">${c.status}</span>
+        </div>
+      </div>
+      <span style="font-size:20px;color:var(--muted)">›</span>
+    </div>`;
+  }).join('') : '<div class="empty">பொருந்தும் மாடுகள் இல்லை</div>';
+
+  // Milk List
+  document.getElementById('milkList').innerHTML = [...milk].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 20).map(m => `
+    <div class="item">
+      <div><h3>${cowName(cows, m.cowId)}</h3><p>${fmt(m.date)} • காலை ${m.morning} L • மாலை ${m.evening} L</p></div>
+      <div style="text-align:right">
+        <b style="color:var(--primary-dark)">${(Number(m.morning || 0) + Number(m.evening || 0)).toFixed(1).replace(/\.0$/, '')} L</b><br>
+        <button class="btn btn-white" style="padding:5px 10px;font-size:11px;margin-top:5px" onclick="confirmDelete('milk',${m.id})">நீக்கு</button>
+      </div>
+    </div>`).join('') || '<div class="empty">பால் பதிவு இல்லை</div>';
+
+  // Sales
+  let pending = sales.filter(s => !s.paid).reduce((sum, s) => sum + Number(s.amount || 0), 0);
+  document.getElementById('pendingAmt').textContent = '₹' + pending;
+  document.getElementById('salesTotal').textContent = `மொத்த விற்பனை: ₹${sales.reduce((s, x) => s + Number(x.amount || 0), 0)} (${sales.length} பதிவுகள்)`;
+  document.getElementById('salesList').innerHTML = [...sales].sort((a, b) => b.date.localeCompare(a.date)).map(s => `
+    <div class="item">
+      <div>
+        <h3>${s.customer}</h3>
+        <p>${fmt(s.date)} • ${s.liters} L × ₹${s.rate} = <b>₹${s.amount}</b></p>
+        <span class="badge ${s.paid ? '' : 'r'}" style="margin-top:6px">${s.paid ? 'வாங்கியாச்சு' : 'பாக்கி'}</span>
+      </div>
+      <div style="text-align:right">
+        <button class="btn btn-white" style="padding:6px 10px;font-size:11px" onclick="togglePaid(${s.id})">${s.paid ? 'பாக்கி ஆக்கு' : 'வாங்கினேன்'}</button><br>
+        <button class="btn btn-white" style="padding:6px 10px;font-size:11px;margin-top:5px" onclick="confirmDelete('sales',${s.id})">நீக்கு</button>
+      </div>
+    </div>`).join('') || '<div class="empty">விற்பனை பதிவு இல்லை</div>';
+
+  // Health
+  document.getElementById('healthList').innerHTML = [...health].sort((a, b) => b.date.localeCompare(a.date)).map(h => `
+    <div class="item">
+      <div><h3>${cowName(cows, h.cowId)} • ${h.type}</h3><p>போட்டது: ${fmt(h.date)} • அடுத்தது: <b>${fmt(h.nextDate)}</b><br>${h.note || ''}</p></div>
+      <button class="btn btn-white" style="padding:6px 10px;font-size:11px" onclick="confirmDelete('health',${h.id})">நீக்கு</button>
+    </div>`).join('') || '<div class="empty">சுகாதார பதிவு இல்லை</div>';
+
+  // Breeding
+  document.getElementById('breedingList').innerHTML = breeding.map(b => `
+    <div class="item">
+      <div><h3>${cowName(cows, b.cowId)}</h3><p>சினை: ${fmt(b.heatDate)} • AI: ${fmt(b.aiDate)}<br>கன்று ஈனும் தேதி: <b>${fmt(b.expectedDate)}</b></p><span class="badge y" style="margin-top:6px">${b.status || 'சினை'}</span></div>
+      <button class="btn btn-white" style="padding:6px 10px;font-size:11px" onclick="confirmDelete('breeding',${b.id})">நீக்கு</button>
+    </div>`).join('') || '<div class="empty">சினை பதிவு இல்லை</div>';
+
+  // Finance
+  document.getElementById('financeList').innerHTML = [...finance].sort((a, b) => b.date.localeCompare(a.date)).map(fn => `
+    <div class="item">
+      <div><h3>${fn.category}</h3><p>${fmt(fn.date)} • ${fn.note || fn.type}</p></div>
+      <div style="text-align:right">
+        <b style="color:${fn.type === 'வரவு' ? 'var(--primary)' : 'var(--danger)'}">${fn.type === 'வரவு' ? '+' : '-'}₹${fn.amount}</b><br>
+        <button class="btn btn-white" style="padding:5px 10px;font-size:11px;margin-top:5px" onclick="confirmDelete('finance',${fn.id})">நீக்கு</button>
+      </div>
+    </div>`).join('') || '<div class="empty">வரவு / செலவு பதிவு இல்லை</div>';
+}
+
+// ===== NAVIGATION & MODALS =====
+function showView(v) {
+  currentView = v;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.getElementById('fabBtn').style.display = (v === 'ai') ? 'none' : 'block';
+  if (v === 'ai') { renderChat(); updateAIStatus(); }
+  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  render();
+}
+function setMilkTab(t) {
+  milkTab = t;
+  document.querySelectorAll('[data-milk-tab]').forEach(b => b.classList.toggle('on', b.dataset.milkTab === t));
+  document.getElementById('milkTabList').style.display = t === 'list' ? 'block' : 'none';
+  document.getElementById('milkTabSales').style.display = t === 'sales' ? 'block' : 'none';
+}
+document.querySelectorAll('.tabbar button').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+document.getElementById('cowSearch').addEventListener('input', render);
+document.getElementById('cowFilter').addEventListener('change', render);
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('closeBtn').addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+function openModal(title, body, onSave, hideSave = false, saveLabel = 'சேமி', saveClass = 'btn-primary') {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('saveStatus').textContent = '';
+  document.getElementById('modal').classList.add('open');
+  let btn = document.getElementById('saveBtn');
+  btn.className = 'btn ' + saveClass;
+  btn.textContent = saveLabel;
+  btn.style.display = hideSave ? 'none' : 'block';
+  btn.onclick = async () => {
+    btn.disabled = true; btn.textContent = 'செயல்படுகிறது...';
+    try { await onSave(); closeModal(); await render(); }
+    catch (e) { document.getElementById('saveStatus').textContent = e.message; }
+    btn.disabled = false; btn.textContent = saveLabel;
+  };
+}
+
+function confirmDelete(store, id) {
+  openModal('⚠️ பதிவை நீக்கவா?', '<p class="small-note" style="font-size:14px;color:var(--text);margin-top:8px">இந்த பதிவை நிரந்தரமாக நீக்க விரும்புகிறீர்களா? இதை மீண்டும் பெற முடியாது.</p>', async () => {
+    await del(store, id);
+    toast('பதிவு நீக்கப்பட்டது ✓');
+  }, false, 'ஆம், நீக்கு', 'btn-danger');
+}
+
+async function cowOpts(sel) {
+  let cows = await all('cows');
+  return cows.map(c => `<option value="${c.id}" ${sel == c.id ? 'selected' : ''}>${c.name} (${c.tag || '-'})</option>`).join('');
+}
+
+document.getElementById('fabBtn').addEventListener('click', () => {
+  if (currentView === 'cows' || currentView === 'dashboard') openCowForm();
+  else if (currentView === 'milk') milkTab === 'sales' ? openSalesForm() : openMilkForm();
+  else if (currentView === 'health') openHealthForm();
+  else if (currentView === 'breeding') openBreedingForm();
+  else if (currentView === 'finance') openFinanceForm();
+});
+
+function openCowForm(ex) {
+  editingId = ex ? ex.id : null;
+  let h = `<label>பெயர் *</label><input id="f_name" value="${ex ? ex.name : ''}" placeholder="உதா: லட்சுமி">
+    <label>காது எண்</label><input id="f_tag" value="${ex ? ex.tag : ''}" placeholder="M004">
+    <label>இனம்</label><select id="f_breed"><option>காங்கேயம்</option><option>ஜெர்சி</option><option>HF</option><option>கிர்</option><option>சாகிவால்</option><option>நாட்டு மாடு</option><option>மற்றவை</option></select>
+    <label>பாலினம்</label><select id="f_gender"><option>பசு</option><option>காளை</option><option>கன்று</option></select>
+    <label>நிலை</label><select id="f_status"><option>பால் கறக்கும்</option><option>வற்றிய</option><option>சினை</option><option>கன்று</option></select>
+    <label>தாய் மாடு</label><input id="f_mother" value="${ex ? ex.mother || '' : ''}">
+    <label>குறிப்பு</label><textarea id="f_note">${ex ? ex.note || '' : ''}</textarea>`;
+  openModal(ex ? 'மாடு விவரம் திருத்து' : 'புது மாடு சேர்', h, async () => {
+    let n = document.getElementById('f_name').value.trim();
+    if (!n) throw new Error('மாட்டின் பெயர் அவசியம்');
+    let o = { name: n, tag: document.getElementById('f_tag').value, breed: document.getElementById('f_breed').value, gender: document.getElementById('f_gender').value, status: document.getElementById('f_status').value, mother: document.getElementById('f_mother').value, note: document.getElementById('f_note').value };
+    if (editingId) { o.id = editingId; await put('cows', o); } else await add('cows', o);
+    toast('சேமிக்கப்பட்டது ✓');
+  });
+  if (ex) setTimeout(() => { document.getElementById('f_breed').value = ex.breed; document.getElementById('f_gender').value = ex.gender; document.getElementById('f_status').value = ex.status; }, 30);
+}
+
+async function openBulkMilkForm() {
+  let selDate = todayStr(), milkAll = await all('milk');
+  let ex = milkAll.find(m => m.cowId === 'ALL' && m.date === selDate);
+  function updateTotal() {
+    let m = Number(document.getElementById('bulk_mor_total')?.value || 0);
+    let e = Number(document.getElementById('bulk_eve_total')?.value || 0);
+    let t = document.getElementById('bulkGrand');
+    if (t) t.textContent = `மொத்தம்: ${(m + e).toFixed(1)} L (காலை ${m} L + மாலை ${e} L)`;
+  }
+  let h = `<label>📅 தேதி</label><input type="date" id="bulk_date" value="${selDate}">
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <div style="flex:1" class="card"><label style="margin-top:0">🌅 காலை (L)</label><input type="number" step="0.1" min="0" id="bulk_mor_total" value="${ex ? ex.morning : 0}"></div>
+      <div style="flex:1" class="card"><label style="margin-top:0">🌙 மாலை (L)</label><input type="number" step="0.1" min="0" id="bulk_eve_total" value="${ex ? ex.evening : 0}"></div>
+    </div>
+    <div class="card" style="margin-top:12px;background:var(--primary-light)"><b id="bulkGrand" style="color:var(--primary-dark)">மொத்தம்: 0 L</b></div>`;
+  openModal('🐄 அனைத்து மாடுகளும் - மொத்த பால்', h, async () => {
+    let dateVal = document.getElementById('bulk_date').value;
+    if (!dateVal) throw new Error('தேதி தேர்வு செய்யுங்கள்');
+    let mor = Number(document.getElementById('bulk_mor_total').value || 0);
+    let eve = Number(document.getElementById('bulk_eve_total').value || 0);
+    if (mor === 0 && eve === 0) throw new Error('பால் அளவை பதிவிடவும்');
+    let existing = (await all('milk')).find(m => m.cowId === 'ALL' && m.date === dateVal);
+    if (existing) { existing.morning = mor; existing.evening = eve; await put('milk', existing); }
+    else await add('milk', { cowId: 'ALL', date: dateVal, morning: mor, evening: eve });
+    toast('பால் பதிவு சேமிக்கப்பட்டது ✓');
+  });
+  setTimeout(() => {
+    updateTotal();
+    document.getElementById('bulk_date').addEventListener('change', async (ev) => {
+      let e2 = (await all('milk')).find(m => m.cowId === 'ALL' && m.date === ev.target.value);
+      document.getElementById('bulk_mor_total').value = e2 ? e2.morning : 0;
+      document.getElementById('bulk_eve_total').value = e2 ? e2.evening : 0;
+      updateTotal();
+    });
+    document.getElementById('bulk_mor_total').addEventListener('input', updateTotal);
+    document.getElementById('bulk_eve_total').addEventListener('input', updateTotal);
+  }, 50);
+}
+
+async function openMilkForm() {
+  let o = await cowOpts('');
+  let h = `<label>மாடு</label><select id="f_cow">${o}</select><label>தேதி</label><input type="date" id="f_date" value="${todayStr()}"><label>காலை (L)</label><input type="number" step="0.1" id="f_m" value="0"><label>மாலை (L)</label><input type="number" step="0.1" id="f_e" value="0">`;
+  openModal('தனி மாடு பால் பதிவு', h, async () => {
+    await add('milk', { cowId: Number(document.getElementById('f_cow').value), date: document.getElementById('f_date').value, morning: Number(document.getElementById('f_m').value || 0), evening: Number(document.getElementById('f_e').value || 0) });
+    toast('சேமிக்கப்பட்டது ✓');
+  });
+}
+
+async function openSalesForm() {
+  let h = `<label>வாடிக்கையாளர் பெயர் *</label><input id="f_cust" placeholder="உதா: ராமு"><label>தேதி</label><input type="date" id="f_date" value="${todayStr()}"><label>லிட்டர்</label><input type="number" step="0.1" id="f_lit" value="0"><label>1 லிட்டர் விலை ₹</label><input type="number" id="f_rate" value="40"><label>நிலை</label><select id="f_paid"><option value="0">பாக்கி</option><option value="1">வாங்கியாச்சு</option></select>`;
+  openModal('பால் விற்பனை பதிவு', h, async () => {
+    let lit = Number(document.getElementById('f_lit').value || 0), rate = Number(document.getElementById('f_rate').value || 0);
+    let cust = document.getElementById('f_cust').value.trim();
+    if (!cust) throw new Error('வாடிக்கையாளர் பெயர் அவசியம்');
+    await add('sales', { customer: cust, date: document.getElementById('f_date').value, liters: lit, rate: rate, amount: lit * rate, paid: document.getElementById('f_paid').value === '1' });
+    toast('சேமிக்கப்பட்டது ✓');
+  });
+}
+
+async function openHealthForm() {
+  let o = await cowOpts('');
+  let h = `<label>மாடு</label><select id="f_cow">${o}</select><label>சிகிச்சை / தடுப்பூசி</label><select id="f_type"><option>தடுப்பூசி - கோமாரி</option><option>குடற்புழு நீக்கம்</option><option>தடுப்பூசி - அடைப்பான்</option><option>பொது மருத்துவம்</option></select><label>போட்ட தேதி</label><input type="date" id="f_d" value="${todayStr()}"><label>அடுத்த தேதி</label><input type="date" id="f_n" value="${todayStr()}"><label>குறிப்பு</label><textarea id="f_note"></textarea>`;
+  openModal('சுகாதாரம் பதிவு', h, async () => {
+    await add('health', { cowId: Number(document.getElementById('f_cow').value), type: document.getElementById('f_type').value, date: document.getElementById('f_d').value, nextDate: document.getElementById('f_n').value, note: document.getElementById('f_note').value });
+    toast('சேமிக்கப்பட்டது ✓');
+  });
+}
+
+async function openBreedingForm() {
+  let o = await cowOpts('');
+  let h = `<label>மாடு</label><select id="f_cow">${o}</select><label>சினை பருவ தேதி</label><input type="date" id="f_h" value="${todayStr()}"><label>சினை ஊசி (AI) தேதி</label><input type="date" id="f_ai" value="${todayStr()}">`;
+  openModal('சினை பதிவு', h, async () => {
+    let ai = document.getElementById('f_ai').value;
+    let d = new Date(ai); d.setDate(d.getDate() + 280);
+    await add('breeding', { cowId: Number(document.getElementById('f_cow').value), heatDate: document.getElementById('f_h').value, aiDate: ai, expectedDate: d.toISOString().slice(0, 10), status: 'சினை' });
+    toast('சேமிக்கப்பட்டது ✓');
+  });
+}
+
+async function openFinanceForm() {
+  let h = `<label>வகை</label><select id="f_t"><option>வரவு</option><option>செலவு</option></select><label>பிரிவு</label><select id="f_c"><option>பால் விற்பனை</option><option>தீவனம் / புண்ணாக்கு</option><option>மருந்து / மருத்துவர்</option><option>மற்றவை</option></select><label>தொகை ₹</label><input type="number" id="f_a" value="0"><label>தேதி</label><input type="date" id="f_d" value="${todayStr()}"><label>குறிப்பு</label><textarea id="f_n"></textarea>`;
+  openModal('வரவு / செலவு பதிவு', h, async () => {
+    await add('finance', { type: document.getElementById('f_t').value, category: document.getElementById('f_c').value, amount: Number(document.getElementById('f_a').value || 0), date: document.getElementById('f_d').value, note: document.getElementById('f_n').value });
+    toast('சேமிக்கப்பட்டது ✓');
+  });
+}
+
+async function showCowDetail(id) {
+  let cows = await all('cows'), milk = await all('milk'), health = await all('health'), breeding = await all('breeding');
+  let c = cows.find(x => x.id == id); if (!c) return;
+  let m = milk.filter(x => x.cowId == id).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  let h = health.filter(x => x.cowId == id).slice(0, 3);
+  let b = breeding.filter(x => x.cowId == id).slice(0, 3);
+  let body = `<div class="card"><h3>${c.name} (${c.tag || '-'})</h3><p class="small-note">${c.breed} • ${c.gender} • ${c.status}<br>தாய்: ${c.mother || '-'}<br>${c.note || ''}</p>
+    <div class="row"><button class="btn btn-white" onclick="editCowFromDetail(${c.id})">✏️ திருத்து</button><button class="btn btn-white" style="color:var(--danger)" onclick="closeModal();confirmDelete('cows',${c.id})">🗑️ நீக்கு</button></div></div>
+    <h2>🥛 சமீபத்திய பால்</h2><div class="list">${m.length ? m.map(x => `<div class="item"><span>${fmt(x.date)}</span><b>${Number(x.morning || 0) + Number(x.evening || 0)} L</b></div>`).join('') : '<div class="empty">பால் பதிவு இல்லை</div>'}</div>
+    <h2>💉 சுகாதாரம்</h2><div class="list">${h.length ? h.map(x => `<div class="item"><span>${x.type} (${fmt(x.date)})</span><span>அடுத்து ${fmt(x.nextDate)}</span></div>`).join('') : '<div class="empty">பதிவு இல்லை</div>'}</div>
+    <h2>❤️ சினை</h2><div class="list">${b.length ? b.map(x => `<div class="item"><span>AI ${fmt(x.aiDate)}</span><span>கன்று ${fmt(x.expectedDate)}</span></div>`).join('') : '<div class="empty">பதிவு இல்லை</div>'}</div>`;
+  openModal('மாடு முழு விவரம்', body, () => {}, true);
+}
+
+async function editCowFromDetail(id) { closeModal(); let c = (await all('cows')).find(x => x.id == id); if (c) openCowForm(c); }
+async function togglePaid(id) { let s = await all('sales'); let it = s.find(x => x.id == id); if (it) { it.paid = !it.paid; await put('sales', it); await render(); toast(it.paid ? 'வாங்கியாச்சு ✓' : 'பாக்கி என மாற்றப்பட்டது'); } }
+
+// ===== BACKUP & INSTALL PROMPT =====
+document.getElementById('exportBtn').addEventListener('click', async () => {
+  let data = { cows: await all('cows'), milk: await all('milk'), health: await all('health'), breeding: await all('breeding'), finance: await all('finance'), sales: await all('sales') };
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'maadu-pannai-' + todayStr() + '.json';
+  a.click();
+  toast('Backup பதிவிறக்கம் ஆனது ✓');
+});
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', (e) => {
+  let file = e.target.files[0]; if (!file) return;
+  let reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      let data = JSON.parse(reader.result);
+      for (let store of ['cows', 'milk', 'health', 'breeding', 'finance', 'sales']) {
+        if (data[store]) for (let item of data[store]) { let copy = { ...item }; delete copy.id; await add(store, copy); }
+      }
+      toast('தரவுகள் மீட்டெடுக்கப்பட்டன ✓'); await render();
+    } catch (err) { toast('தவறான Backup கோப்பு'); }
+  };
+  reader.readAsText(file);
+});
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'inline-block';
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installBtn').style.display = 'none';
+  }
+});
+document.getElementById('helpBtn').addEventListener('click', () => showView('ai'));
+function updateOnline() { document.getElementById('offlinePill').textContent = navigator.onLine ? '🟢 Online' : '🔴 Offline'; }
+window.addEventListener('online', updateOnline); window.addEventListener('offline', updateOnline); updateOnline();
+
+// ===== RESILIENT MULTI-MODEL GEMINI AI MODULE =====
+const GEMINI_KEY_STORAGE = 'maadu_gemini_key';
+const GEMINI_CHAT_STORAGE = 'maadu_ai_chat';
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash'];
+
+function getGeminiKey() { try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; } }
+function setGeminiKey(k) { try { if (k) localStorage.setItem(GEMINI_KEY_STORAGE, k.trim()); else localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (e) {} updateAIStatus(); }
+
+function updateAIStatus() {
+  let el = document.getElementById('aiStatus'); if (!el) return;
+  let k = getGeminiKey();
+  if (k) { el.textContent = '🟢 Gemini API தயார் (' + k.slice(0, 4) + '****' + k.slice(-4) + ')'; el.style.color = 'var(--primary)'; }
+  else { el.textContent = '🟡 Offline AI முறை (API Key இல்லை)'; el.style.color = 'var(--warning)'; }
+  let masked = document.getElementById('keyMasked');
+  if (masked) masked.textContent = k ? 'சேமிக்கப்பட்ட Key: ' + k.slice(0, 4) + '****' + k.slice(-4) : 'Key இன்னும் சேமிக்கப்படவில்லை';
+}
+
+document.getElementById('apiToggleBtn').addEventListener('click', () => {
+  let p = document.getElementById('apiPanel');
+  let show = p.style.display === 'none';
+  p.style.display = show ? 'block' : 'none';
+  if (show) { document.getElementById('geminiKeyInput').value = getGeminiKey(); updateAIStatus(); }
+});
+document.getElementById('saveKeyBtn').addEventListener('click', () => {
+  let v = document.getElementById('geminiKeyInput').value.trim();
+  if (!v) { toast('API Key-ஐ உள்ளிடவும்'); return; }
+  setGeminiKey(v); toast('API Key சேமிக்கப்பட்டது ✓');
+  document.getElementById('apiPanel').style.display = 'none';
+});
+document.getElementById('clearKeyBtn').addEventListener('click', () => {
+  setGeminiKey(''); document.getElementById('geminiKeyInput').value = ''; toast('API Key நீக்கப்பட்டது');
+});
+document.getElementById('clearChatBtn').addEventListener('click', () => {
+  saveChat([]); renderChat(); toast('உரையாடல் அழிக்கப்பட்டது');
+});
+
+async function buildFarmContext() {
+  let cows = await all('cows'), milk = await all('milk');
+  let today = todayStr();
+  let tm = milk.filter(m => m.date === today).reduce((s, m) => s + Number(m.morning || 0) + Number(m.evening || 0), 0);
+  return `பண்ணை விவரம்: மொத்த மாடுகள் ${cows.length} (பால் கறப்பவை: ${cows.filter(c => c.status === 'பால் கறக்கும்').length}, சினை: ${cows.filter(c => c.status === 'சினை').length}, கன்றுகள்: ${cows.filter(c => c.status === 'கன்று').length}). இன்றைய மொத்த பால்: ${tm} லிட்டர். மாடுகள்: ` + cows.map(c => `${c.name}(${c.breed}-${c.status})`).join(', ');
+}
+
+async function callGeminiAPI(userQ) {
+  let key = getGeminiKey();
+  if (!key) throw new Error('NO_KEY');
+  if (!navigator.onLine) throw new Error('OFFLINE');
+
+  let farmContext = await buildFarmContext();
+  let prompt = `நீ ஒரு தமிழ்நாடு கால்நடை பராமரிப்பு மற்றும் பால் பண்ணை நிபுணர். எளிய, தெளிவான தமிழில் பதில் அளி.
+${farmContext}
+
+கேள்வி: ${userQ}
+
+பதிலை சுருக்கமாகவும் புள்ளிகளாகவும் (அறிகுறி/காரணம், தீவனம், பராமரிப்பு, மருத்துவ ஆலோசனை) கொடு. மருந்து அளவை கால்நடை மருத்துவர் ஆலோசனைப்படி மட்டுமே வழங்க வேண்டும் என இறுதியில் குறிப்பிடு.`;
+
+  let lastErr = 'API_FAIL_404';
+  for (const model of GEMINI_MODELS) {
+    try {
+      let url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+      let res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) {
+        let errText = ''; try { errText = await res.text(); } catch (e) {}
+        if (res.status === 404) { lastErr = 'API_FAIL_404'; continue; }
+        if (res.status === 400 || res.status === 403 || errText.includes('API_KEY_INVALID')) throw new Error('BAD_KEY');
+        if (res.status === 429) throw new Error('QUOTA');
+        lastErr = 'API_FAIL_' + res.status;
+        continue;
+      }
+      let data = await res.json();
+      let txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      if (txt) return { text: txt.trim(), model };
+    } catch (e) {
+      if (e.message === 'BAD_KEY' || e.message === 'QUOTA') throw e;
+      lastErr = e.message || 'NETWORK_ERR';
+    }
+  }
+  throw new Error(lastErr);
+}
+
+function getFallbackAnswer(q) {
+  let qq = (q || '').toLowerCase();
+  let best = null, bestScore = 0;
+  FALLBACK_DATA.forEach(g => {
+    let hay = (g.title + ' ' + g.keys + ' ' + g.sym).toLowerCase();
+    let score = 0;
+    qq.split(/[\s,?]+/).forEach(w => { if (w.length > 1 && hay.includes(w)) score += 1; });
+    if (score > bestScore) { bestScore = score; best = g; }
+  });
+  if (best && bestScore > 0) {
+    return `📌 ${best.title}\n\n• அறிகுறி / நிலை: ${best.sym}\n• 💊 சிகிச்சை: ${best.med}\n• 🌾 தீவனம்: ${best.feed}\n• 🧹 பராமரிப்பு: ${best.care}\n• 🛡️ தடுப்பு: ${best.prev}`;
+  }
+  return 'இந்த கேள்விக்கு Offline தொகுப்பில் நேரடி பதில் இல்லை.\n\nமேலே உள்ள "⚙️ API Key அமைப்பு" பொத்தானை அழுத்தி உங்கள் Gemini API Key-ஐ உள்ளிடுவதன் மூலம் எந்த கேள்விக்கும் உடனடி பதில் பெறலாம்.';
+}
+
+function loadChat() { try { let v = localStorage.getItem(GEMINI_CHAT_STORAGE); return v ? JSON.parse(v) : []; } catch (e) { return []; } }
+function saveChat(arr) { try { localStorage.setItem(GEMINI_CHAT_STORAGE, JSON.stringify(arr.slice(-30))); } catch (e) {} }
+function escapeHtml(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function renderChat() {
+  let box = document.getElementById('aiChat'); if (!box) return;
+  let chat = loadChat();
+  if (chat.length === 0) {
+    box.innerHTML = '<div class="empty" style="margin:auto">👋 வணக்கம்! உங்கள் பண்ணை மாடுகளின் தீவனம், பால் உற்பத்தி, சினை மற்றும் நோய்கள் குறித்து எதையும் தமிழில் கேளுங்கள்.</div>';
+    return;
+  }
+  box.innerHTML = chat.map(m => {
+    if (m.role === 'user') return `<div class="msg user">${escapeHtml(m.text)}</div>`;
+    return `<div class="msg ai">${escapeHtml(m.text)}<span class="msg-meta">${m.fallback ? '📴 Offline வழிகாட்டி' : '✨ ' + (m.model || 'Gemini AI')}</span></div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+async function askAI() {
+  let inp = document.getElementById('aiInput'); if (!inp) return;
+  let q = inp.value.trim(); if (!q) return;
+  inp.value = '';
+  let chat = loadChat(); chat.push({ role: 'user', text: q }); saveChat(chat); renderChat();
+
+  let btn = document.getElementById('aiSendBtn'); btn.disabled = true; btn.textContent = '...';
+  let box = document.getElementById('aiChat');
+  let typing = document.createElement('div'); typing.className = 'msg ai'; typing.textContent = '🤖 பதில் தயாராகிறது...'; typing.id = 'aiTyping';
+  box.appendChild(typing); box.scrollTop = box.scrollHeight;
+
+  try {
+    let res = await callGeminiAPI(q);
+    let c2 = loadChat(); c2.push({ role: 'ai', text: res.text, model: res.model, fallback: false }); saveChat(c2);
+  } catch (e) {
+    let fb = getFallbackAnswer(q);
+    let prefix = '';
+    if (e.message === 'NO_KEY') prefix = 'ℹ️ API Key இல்லாததால் Offline பதிலை வழங்குகிறேன்:\n\n';
+    else if (e.message === 'BAD_KEY') prefix = '❌ API Key தவறானது. சரியான Key-ஐ அமைப்பில் போடவும்.\n\n';
+    else if (e.message === 'QUOTA') prefix = '⏳ API வரம்பு முடிந்துவிட்டது. சற்று நேரம் கழித்து முயலவும்.\n\n';
+    else if (e.message === 'OFFLINE') prefix = '📴 இணையம் இல்லை (Offline):\n\n';
+    else prefix = '⚠️ இணைப்புப் பிழை (' + e.message + ') - Offline வழிகாட்டி:\n\n';
+    let c2 = loadChat(); c2.push({ role: 'ai', text: prefix + fb, fallback: true }); saveChat(c2);
+  }
+
+  document.getElementById('aiTyping')?.remove();
+  btn.disabled = false; btn.textContent = 'அனுப்பு';
+  renderChat();
+}
+
+document.getElementById('aiSendBtn').addEventListener('click', askAI);
+document.getElementById('aiInput').addEventListener('keydown', e => { if (e.key === 'Enter') askAI(); });
+function quickAsk(q) { document.getElementById('aiInput').value = q; askAI(); }
+
+window.showCowDetail = showCowDetail; window.openBulkMilkForm = openBulkMilkForm;
+window.confirmDelete = confirmDelete; window.togglePaid = togglePaid;
+window.editCowFromDetail = editCowFromDetail; window.setMilkTab = setMilkTab;
+window.quickAsk = quickAsk;
+
+(async () => {
+  await ensureDB();
+  await seed();
+  await render();
+})();
+</script>
+</body>
+</html>
