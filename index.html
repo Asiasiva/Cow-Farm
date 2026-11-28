@@ -4,174 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>மாட்டுப் பண்ணை</title>
+<link rel="manifest" id="dynamicManifest">
 <meta name="theme-color" content="#0F5132">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="மாட்டுப் பண்ணை">
-<link id="faviconLink" rel="icon" type="image/png">
-<link id="appleIconLink" rel="apple-touch-icon">
-<link id="manifestLink" rel="manifest">
-
-<script>
-// ===== SINGLE-FILE PNG ICON + MANIFEST + SERVICE WORKER ENGINE =====
-(function setupSingleFilePWA() {
-  function generateCowPngIcon(size) {
-    const c = document.createElement('canvas');
-    c.width = size;
-    c.height = size;
-    const ctx = c.getContext('2d');
-    const s = size / 512;
-
-    // Background Gradient
-    const grad = ctx.createLinearGradient(0, 0, size, size);
-    grad.addColorStop(0, '#0F5132');
-    grad.addColorStop(1, '#16A34A');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-
-    // Subtle Inner Circle
-    ctx.fillStyle = 'rgba(255,255,255,0.10)';
-    ctx.beginPath();
-    ctx.arc(256 * s, 256 * s, 195 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Horns
-    ctx.fillStyle = '#FDE68A';
-    ctx.beginPath();
-    ctx.moveTo(165 * s, 160 * s);
-    ctx.quadraticCurveTo(125 * s, 110 * s, 160 * s, 95 * s);
-    ctx.quadraticCurveTo(180 * s, 115 * s, 192 * s, 150 * s);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(347 * s, 160 * s);
-    ctx.quadraticCurveTo(387 * s, 110 * s, 352 * s, 95 * s);
-    ctx.quadraticCurveTo(332 * s, 115 * s, 320 * s, 150 * s);
-    ctx.fill();
-
-    // Ears
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.ellipse(142 * s, 195 * s, 36 * s, 18 * s, -0.35, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(370 * s, 195 * s, 36 * s, 18 * s, 0.35, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Head (Rounded Rect)
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.roundRect(166 * s, 145 * s, 180 * s, 210 * s, 80 * s);
-    ctx.fill();
-
-    // Green Forehead Patch
-    ctx.fillStyle = 'rgba(15, 81, 50, 0.85)';
-    ctx.beginPath();
-    ctx.arc(305 * s, 185 * s, 42 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes
-    ctx.fillStyle = '#0F172A';
-    ctx.beginPath();
-    ctx.arc(212 * s, 225 * s, 13 * s, 0, Math.PI * 2);
-    ctx.arc(300 * s, 225 * s, 13 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(216 * s, 221 * s, 4 * s, 0, Math.PI * 2);
-    ctx.arc(304 * s, 221 * s, 4 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Muzzle
-    ctx.fillStyle = '#FECDD3';
-    ctx.beginPath();
-    ctx.roundRect(184 * s, 265 * s, 144 * s, 82 * s, 41 * s);
-    ctx.fill();
-
-    // Nostrils
-    ctx.fillStyle = '#881337';
-    ctx.beginPath();
-    ctx.arc(226 * s, 304 * s, 9 * s, 0, Math.PI * 2);
-    ctx.arc(286 * s, 304 * s, 9 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Gold Bell
-    ctx.fillStyle = '#F59E0B';
-    ctx.beginPath();
-    ctx.arc(256 * s, 386 * s, 22 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    return c.toDataURL('image/png');
-  }
-
-  try {
-    const icon192 = generateCowPngIcon(192);
-    const icon512 = generateCowPngIcon(512);
-
-    document.getElementById('faviconLink').href = icon192;
-    document.getElementById('appleIconLink').href = icon192;
-
-    const baseUrl = location.href.split('#')[0].split('?')[0];
-    const scopeUrl = baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
-
-    const manifest = {
-      name: 'மாட்டுப் பண்ணை',
-      short_name: 'மாட்டுப் பண்ணை',
-      description: 'கால்நடை பண்ணை, பால் பதிவு & AI ஆலோசகர்',
-      start_url: baseUrl,
-      scope: scopeUrl,
-      display: 'standalone',
-      orientation: 'portrait',
-      background_color: '#F1F5F9',
-      theme_color: '#0F5132',
-      icons: [
-        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-      ]
-    };
-
-    const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-    document.getElementById('manifestLink').href = manifestDataUrl;
-  } catch (e) {}
-
-  // Register Single-File Service Worker on HTTPS / Localhost
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    const pageUrl = location.href.split('#')[0];
-    const swScript = `
-      const CACHE_NAME = 'maadu-pannai-pwa-v3';
-      self.addEventListener('install', (event) => {
-        self.skipWaiting();
-        event.waitUntil(
-          caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', '${pageUrl}']).catch(() => {}))
-        );
-      });
-      self.addEventListener('activate', (event) => {
-        event.waitUntil(clients.claim());
-      });
-      self.addEventListener('fetch', (event) => {
-        if (event.request.method !== 'GET') return;
-        event.respondWith(
-          fetch(event.request)
-            .then((response) => {
-              const clone = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-              return response;
-            })
-            .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./')))
-        );
-      });
-    `;
-    try {
-      const swBlob = new Blob([swScript], { type: 'application/javascript' });
-      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-    } catch (e) {}
-  }
-})();
-</script>
-
+<link rel="apple-touch-icon" id="appleIcon">
+<link rel="icon" type="image/png" id="faviconIcon">
 <style>
 :root {
   --primary: #15803D;
@@ -190,7 +30,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Tamil", Roboto, sans-serif;
+  font-family: "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   padding-bottom: 95px;
@@ -511,7 +351,7 @@ label { font-size: 13px; color: var(--muted); font-weight: 700; display: block; 
     <h1>மாட்டுப் பண்ணை</h1>
   </div>
   <div class="pills">
-    <span class="pill" id="pwaBadge">PWA Ready</span>
+    <span class="pill" id="pwaBadge">v2.2 Pro</span>
     <button id="helpBtn" class="pill ai-pill">🤖 Gemini AI</button>
     <button id="installBtn" class="pill install-pill" style="display:none">📲 App Install செய்</button>
   </div>
@@ -680,6 +520,112 @@ label { font-size: 13px; color: var(--muted); font-weight: 700; display: block; 
 <div class="toast" id="toast"></div>
 
 <script>
+// ===== EXACT WORKING SINGLE-FILE PWA ICON & MANIFEST =====
+function createPngIcon(size) {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const s = size / 512;
+
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, "#0F5132");
+  grad.addColorStop(1, "#16A34A");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, size, size, size * 0.22);
+  ctx.fill();
+
+  // Horns
+  ctx.fillStyle = "#FDE68A";
+  ctx.beginPath();
+  ctx.moveTo(165 * s, 160 * s);
+  ctx.quadraticCurveTo(125 * s, 110 * s, 160 * s, 95 * s);
+  ctx.quadraticCurveTo(180 * s, 115 * s, 192 * s, 150 * s);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(347 * s, 160 * s);
+  ctx.quadraticCurveTo(387 * s, 110 * s, 352 * s, 95 * s);
+  ctx.quadraticCurveTo(332 * s, 115 * s, 320 * s, 150 * s);
+  ctx.fill();
+
+  // Ears
+  ctx.fillStyle = "#FFFFFF";
+  ctx.beginPath();
+  ctx.ellipse(142 * s, 195 * s, 36 * s, 18 * s, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(370 * s, 195 * s, 36 * s, 18 * s, 0.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Head
+  ctx.fillStyle = "#FFFFFF";
+  ctx.beginPath();
+  ctx.roundRect(166 * s, 145 * s, 180 * s, 210 * s, 80 * s);
+  ctx.fill();
+
+  // Eyes
+  ctx.fillStyle = "#0F172A";
+  ctx.beginPath();
+  ctx.arc(212 * s, 225 * s, 13 * s, 0, Math.PI * 2);
+  ctx.arc(300 * s, 225 * s, 13 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Muzzle
+  ctx.fillStyle = "#FECDD3";
+  ctx.beginPath();
+  ctx.roundRect(184 * s, 265 * s, 144 * s, 82 * s, 41 * s);
+  ctx.fill();
+
+  // Nostrils
+  ctx.fillStyle = "#881337";
+  ctx.beginPath();
+  ctx.arc(226 * s, 304 * s, 9 * s, 0, Math.PI * 2);
+  ctx.arc(286 * s, 304 * s, 9 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bell
+  ctx.fillStyle = "#F59E0B";
+  ctx.beginPath();
+  ctx.arc(256 * s, 386 * s, 22 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  return canvas.toDataURL("image/png");
+}
+
+const icon192 = createPngIcon(192);
+const icon512 = createPngIcon(512);
+document.getElementById("appleIcon").href = icon192;
+document.getElementById("faviconIcon").href = icon192;
+
+const manifestObj = {
+  name: "மாட்டுப் பண்ணை",
+  short_name: "மாட்டுப் பண்ணை",
+  start_url: "./",
+  scope: "./",
+  display: "standalone",
+  background_color: "#F1F5F9",
+  theme_color: "#0F5132",
+  icons: [
+    {
+      src: icon192,
+      sizes: "192x192",
+      type: "image/png",
+      purpose: "any"
+    },
+    {
+      src: icon512,
+      sizes: "512x512",
+      type: "image/png",
+      purpose: "any maskable"
+    }
+  ]
+};
+
+document.getElementById("dynamicManifest").href =
+  "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+
 // ===== OFFLINE FALLBACK KNOWLEDGE BASE =====
 const FALLBACK_DATA = [
   {
@@ -1205,7 +1151,6 @@ window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
   document.getElementById('installBtn').style.display = 'inline-block';
-  document.getElementById('pwaBadge').textContent = '✅ Installable App';
 });
 document.getElementById('installBtn').addEventListener('click', async () => {
   if (deferredPrompt) {
